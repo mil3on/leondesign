@@ -78,7 +78,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:flex-start;width
   .portfolio-tabs{gap:22px;margin-bottom:20px}
   .portfolio-tabs button{font-size:29px}
   .work-grid{grid-template-columns:1fr;gap:12px}
-  .work-card{min-height:510px;padding:20px}
+ .work-card{min-height:530px;padding:4px}
   .tags{gap:7px}
   .tags span{min-height:32px;padding:0 13px;font-size:14px}
   .work-card h3{margin-top:18px;font-size:20px}
@@ -223,6 +223,14 @@ footer{font-size:16px}
 .case-peek__list a span{position:relative;z-index:2}
 .card-art--portfolio{position:absolute;z-index:1;left:50%;top:188px;width:auto;max-width:none;object-fit:contain;filter:drop-shadow(0 24px 28px rgba(0,0,0,.22));transform:translateX(-50%) perspective(900px) rotateX(var(--art-tilt-x,0deg)) rotateY(var(--art-tilt-y,0deg)) translate3d(var(--art-shift-x,0px),var(--art-shift-y,0px),0) scale(var(--art-scale,1));transform-origin:center;backface-visibility:hidden;will-change:transform;pointer-events:none;transition:transform .3s cubic-bezier(.2,.75,.25,1)}
 .work-card.is-parallax-active .card-art--portfolio{transition-duration:.08s}
+.work-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.work-card{grid-column:span 2;min-height:0;padding:4px;display:flex;flex-direction:column;gap:12px;border-radius:20px}
+.work-card:nth-child(-n+2){grid-column:span 3}
+.work-card-copy{position:relative;z-index:3;flex:0 0 auto;padding:16px 16px 0}
+.work-card h3{margin-top:18px}
+.work-card-art-frame{position:relative;z-index:1;flex:0 0 330px;height:330px;margin:auto 0 0;overflow:hidden;border-radius:16px;background:rgba(10,20,17,.08)}
+.work-card-art-frame .card-art--portfolio{position:absolute;inset:0 auto auto 0;width:auto;height:100%;min-width:100%;max-width:none;object-fit:cover;object-position:left top;filter:none;transform:none;transition:none}
+.work-card .external-link-icons{z-index:5}
 .card-art--origin{height:390px}
 .card-art--b2b{top:198px;height:330px}
 .card-art--smu{top:182px;height:390px}
@@ -617,7 +625,7 @@ html:has(.shot-lightbox[open]){overflow:hidden}
  .designer-copy strong{white-space:normal}
 }
 /* Review: compact cards and responsive profile popup. */
-.work-card{padding:16px}
+.work-card{padding:4px}
 .work-card h3{margin-top:14px}
 .about-drawer{top:auto;bottom:20px;right:max(20px,calc((100% - 1400px)/2));max-height:calc(100dvh - 90px);z-index:1002}
 .drawer-top{border-radius:999px}
@@ -625,7 +633,13 @@ html:has(.shot-lightbox[open]){overflow:hidden}
 .drawer-profile p{margin:4px 0 0}
 .drawer-avatar{border-radius:50%;object-fit:cover}
 .bag-hotspot::after{padding:8px 12px;border-radius:999px;background:#111;color:#fff;font-size:12px;line-height:1.3;box-shadow:0 4px 16px #0002}
-.work-card .card-art--portfolio{top:max(220px,var(--card-copy-bottom,220px))}
+@media(max-width:900px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.work-card,.work-card:nth-child(-n+2){grid-column:span 1}.work-card{min-height:0}.work-card-copy{flex-basis:auto}.work-card-art-frame{flex-basis:320px;height:320px}}
+@media(max-width:640px){.work-grid{grid-template-columns:minmax(0,1fr)}.work-card,.work-card:nth-child(-n+2){grid-column:span 1}.work-card{min-height:0}.work-card-copy{flex-basis:auto;padding:16px 16px 0}.work-card-art-frame{flex-basis:310px;height:310px}}
+/* Let case artwork scale with its card and the available viewport height. */
+.work-card{container-type:inline-size}
+.work-card-art-frame{flex:0 0 auto;height:clamp(260px,min(52cqw,calc(100dvh - 460px)),560px)}
+.work-card-art-frame .card-art--portfolio{width:100%;height:100%;min-width:0;object-fit:cover;object-position:left top}
+@media(max-width:640px){.work-card-art-frame{height:clamp(260px,min(76cqw,calc(100dvh - 460px)),560px)}}
 @media(max-width:760px){
  .about-drawer{top:50%;bottom:auto;left:14px;right:14px;width:auto;max-height:calc(100dvh - 140px);transform:translateY(calc(-50% + 14px)) scale(.98)}
  .about-drawer.is-open{transform:translateY(-50%)}
@@ -784,3 +798,20 @@ body.about-open{overflow:hidden}
 }
 
 .button--plain:hover{opacity:.58;color:inherit;background:transparent}.button--plain:hover .button-icon{opacity:1}
+
+/* Portfolio case cards: separate the copy from the artwork and keep screenshots wide. */
+.work-card-art-frame{flex:0 0 auto;height:clamp(185px,min(56cqw,calc(100dvh - 430px)),275px)}
+.work-card-art-frame .card-art--portfolio{width:100%;height:100%;min-width:0;object-fit:cover;object-position:left top}
+@media(min-width:901px){
+  .work-card:nth-child(-n+2){min-height:clamp(520px,67dvh,550px)}
+  .work-card:nth-child(-n+2) .work-card-art-frame{height:255px}
+  .work-card:nth-child(n+3){min-height:clamp(420px,58dvh,460px)}
+}
+@media(min-width:761px) and (max-width:900px){
+  .work-card:nth-child(-n+2){min-height:470px}
+  .work-card:nth-child(-n+2) .work-card-art-frame{height:clamp(185px,50cqw,215px)}
+  .work-card:nth-child(n+3){min-height:420px}
+}
+@media(max-width:760px){
+  .work-card:nth-child(-n+2){min-height:clamp(440px,60dvh,480px)}
+}

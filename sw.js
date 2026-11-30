@@ -1,9 +1,10 @@
-const CACHE_NAME = 'leonid-portfolio-v105';
+const CACHE_NAME = 'leonid-portfolio-v109';
 const SHELL = [
   './',
   './index.html',
-  './src/style.css?v=129',
-  './src/main.js?v=70',
+  './src/style.css?v=137',
+  './src/main.js?v=75',
+  './src/style-cases-layout.css?v=13',
   './src/audio.js?v=15',
   './src/typography.js?v=1',
   './src/loader.js?v=9',

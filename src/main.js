@@ -407,13 +407,19 @@ const syncPortfolioClearance = () => {
   const contactTop = contactSection.getBoundingClientRect().top;
   const characterTop = leonStage?.getBoundingClientRect().top ?? contactTop;
   const characterLift = Math.max(0, contactTop - characterTop);
+  const bottom = portfolioPanel.offsetTop + portfolioPanel.offsetHeight;
   if (matchMedia('(max-width:760px)').matches) {
-    const bottom = portfolioPanel.offsetTop + portfolioPanel.offsetHeight;
     const baseline = parseFloat(getComputedStyle(worldSection).getPropertyValue('--world-min-height')) || 0;
     const gap = Math.max(baseline - bottom, 40 + characterLift);
     worldSection.style.minHeight = Math.ceil(bottom + gap / 2) + 'px';
   } else {
     worldSection.style.removeProperty('min-height');
+  }
+  if (matchMedia('(max-width:900px)').matches) {
+    const remainingSpace = Math.max(0, worldSection.getBoundingClientRect().height - bottom);
+    contactSection.style.marginTop = `${-Math.round(remainingSpace / 2)}px`;
+  } else {
+    contactSection.style.removeProperty('margin-top');
   }
   const requiredHeight = Math.ceil(portfolioPanel.offsetTop + portfolioPanel.offsetHeight + 40 + characterLift);
   worldSection.style.setProperty('--portfolio-clearance-height', `${requiredHeight}px`);
